@@ -1,0 +1,36 @@
+{
+  "name": "async-content-summarizer",
+  "version": "1.0.0",
+  "description": "Take-home assignment: async content summarizer with Express, BullMQ, PostgreSQL, Redis, and OpenAI/mock summarizer.",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "dev:worker": "tsx watch src/workers/summarizer.worker.ts",
+    "build": "prisma generate && tsc",
+    "start": "node dist/server.js",
+    "start:worker": "node dist/workers/summarizer.worker.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "prisma:push": "prisma db push",
+    "lint": "echo 'No linter configured'"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.6.0",
+    "axios": "^1.8.4",
+    "bullmq": "^5.46.1",
+    "cheerio": "^1.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "ioredis": "^5.4.1",
+    "openai": "^4.92.0",
+    "pino": "^9.2.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.13.14",
+    "prisma": "^6.6.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

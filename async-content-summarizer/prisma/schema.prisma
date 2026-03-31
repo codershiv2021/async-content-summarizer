@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum JobStatus {
+  queued
+  processing
+  completed
+  failed
+}
+
+enum InputType {
+  url
+  text
+}
+
+model Job {
+  id               String    @id @default(cuid())
+  inputType        InputType
+  inputUrl         String?
+  inputText        String?
+  normalizedInput  String
+  contentHash      String
+  status           JobStatus @default(queued)
+  summary          String?
+  errorMessage     String?
+  cached           Boolean   @default(false)
+  processingTimeMs Int?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  startedAt        DateTime?
+  completedAt      DateTime?
+
+  @@index([contentHash])
+  @@index([status])
+}
